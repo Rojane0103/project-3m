@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 3M：19 歲起的資產複利與百萬里程碑計畫 – Rojane</title>
+  <!-- Embedded Capybara Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23252526'/%3E%3Cellipse cx='32' cy='36' rx='20' ry='15' fill='%23c68b59'/%3E%3Cellipse cx='20' cy='23' rx='4' ry='5' fill='%23a36d3f'/%3E%3Cellipse cx='44' cy='23' rx='4' ry='5' fill='%23a36d3f'/%3E%3Cellipse cx='32' cy='40' rx='11' ry='8' fill='%23d9a06c'/%3E%3Ccircle cx='24' cy='32' r='2.2' fill='%231e1e1e'/%3E%3Ccircle cx='40' cy='32' r='2.2' fill='%231e1e1e'/%3E%3Ccircle cx='28' cy='38' r='1.6' fill='%234a321f'/%3E%3Ccircle cx='36' cy='38' r='1.6' fill='%234a321f'/%3E%3Cpath d='M32 39.5v3.5M29 43.5q3 2 6 0' stroke='%234a321f' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-editor: #1e1e1e;
+      --bg-sidebar: #252526;
+      --bg-elevated: #2d2d30;
+      --border-color: #3c3c3c;
+      --text-main: #d4d4d4;
+      --text-muted: #9ca3af;
+      --accent-blue: #007acc;
+      --accent-blue-hover: #1f8ad2;
+      --var-blue: #9cdcfe;
+      --bright-cyan: #4fc1ff;
+      --type-teal: #4ec9b0;
+      --func-yellow: #dcdcaa;
+      --str-orange: #ce9178;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-editor);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", Roboto, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--var-blue);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--bright-cyan);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background-color: rgba(30, 30, 30, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-sidebar);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      font-family: "Consolas", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 122, 204, 0.2);
+      border: 1px solid rgba(0, 122, 204, 0.5);
+      color: var(--var-blue);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-sidebar);
+      border-color: var(--border-color);
+      color: var(--var-blue);
+    }
+
+    .nav-btn.active {
+      background: rgba(0, 122, 204, 0.16);
+      border-color: rgba(0, 122, 204, 0.45);
+      color: var(--bright-cyan);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      padding: 68px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 122, 204, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(78, 201, 176, 0.14), transparent 45%),
+        linear-gradient(180deg, #161b22 0%, #1e1e1e 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      color: var(--type-teal);
+      background: rgba(78, 201, 176, 0.1);
+      border: 1px solid rgba(78, 201, 176, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 16px;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+    }
+
+    .hero-sub {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Main Content Area */
+    main {
+      padding: 36px 0 64px;
+    }
+
+    /* Interactive Simulation Widget (VS Code Dark+) */
+    #asset-sim-widget {
+      font-family: "Consolas", "Courier New", -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      max-width: 880px;
+      margin: 0 auto 44px;
+      padding: 28px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      color: var(--text-main);
+    }
+
+    #asset-sim-widget .sim-header h3 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--var-blue);
+    }
+
+    #asset-sim-widget .sim-header p {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    #asset-sim-widget .sim-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    #asset-sim-widget .sim-card {
+      background: var(--bg-editor);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    #asset-sim-widget .sim-card.highlight {
+      background: #1b2838;
+      border-color: var(--accent-blue);
+    }
+
+    #asset-sim-widget .card-label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--var-blue);
+      margin-bottom: 6px;
+    }
+
+    #asset-sim-widget .card-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--func-yellow);
+    }
+
+    #asset-sim-widget .base-color {
+      color: var(--type-teal);
+    }
+
+    #asset-sim-widget .growth-color {
+      color: var(--bright-cyan);
+    }
+
+    #asset-sim-widget .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      margin-bottom: 22px;
+      background: var(--bg-editor);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    #asset-sim-widget canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #asset-sim-widget .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 28px;
+      background: var(--bg-editor);
+      border: 1px solid var(--border-color);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    #asset-sim-widget .control-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    #asset-sim-widget .control-top strong {
+      color: var(--str-orange);
+    }
+
+    #asset-sim-widget input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    /* Section Headings */
+    .section-lead {
+      font-size: clamp(20px, 2.6vw, 25px);
+      font-weight: 700;
+      color: var(--var-blue);
+      margin: 40px 0 24px;
+      line-height: 1.5;
+      padding-left: 14px;
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--var-blue);
+      margin: 44px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Table Styling */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 36px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      text-align: left;
+    }
+
+    thead {
+      background: #2d2d30;
+      border-bottom: 2px solid var(--accent-blue);
+    }
+
+    th {
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--var-blue);
+      border-right: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 14px 16px;
+      font-size: 14.5px;
+      color: var(--text-main);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    tbody tr:hover {
+      background: rgba(0, 122, 204, 0.1);
+    }
+
+    /* Checkpoints List */
+    .checkpoints-box {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .checkpoint-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--type-teal);
+      border-radius: 10px;
+      padding: 18px 22px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .checkpoint-card strong {
+      color: var(--func-yellow);
+    }
+
+    /* Articles Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .article-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    .article-meta {
+      font-family: "Consolas", monospace;
+      font-size: 12px;
+      color: var(--type-teal);
+      margin-bottom: 8px;
+    }
+
+    .article-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--var-blue);
+      line-height: 1.4;
+    }
+
+    .article-card p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+      align-self: flex-start;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+      color: #ffffff;
+    }
+
+    /* Modal for Pages & Articles */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--bg-editor);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .modal-panel h2 {
+      margin: 0 0 14px;
+      padding-right: 40px;
+      font-size: 22px;
+      color: var(--var-blue);
+    }
+
+    .modal-panel ul {
+      padding-left: 20px;
+      margin: 12px 0 20px;
+    }
+
+    .modal-panel li {
+      margin-bottom: 10px;
+    }
+
+    .modal-panel li strong {
+      color: var(--func-yellow);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #181818;
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .footer-grid h4 {
+      margin: 0 0 10px;
+      color: var(--var-blue);
+      font-size: 15px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 6px;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* Back to Top */
+    #back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+    }
+
+    #back-to-top:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    @media (max-width: 768px) {
+      #asset-sim-widget .sim-cards,
+      #asset-sim-widget .sim-controls,
+      .articles-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="36" rx="22" ry="16" fill="#c68b59"/>
+            <ellipse cx="19" cy="22" rx="4.5" ry="5.5" fill="#a36d3f"/>
+            <ellipse cx="45" cy="22" rx="4.5" ry="5.5" fill="#a36d3f"/>
+            <ellipse cx="32" cy="40" rx="12" ry="8.5" fill="#d9a06c"/>
+            <circle cx="24" cy="31" r="2.4" fill="#1e1e1e"/>
+            <circle cx="40" cy="31" r="2.4" fill="#1e1e1e"/>
+            <circle cx="28" cy="38" r="1.7" fill="#4a321f"/>
+            <circle cx="36" cy="38" r="1.7" fill="#4a321f"/>
+            <path d="M32 39.5v3.5M29 43.5q3 2 6 0" stroke="#4a321f" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Rojane</span>
+        <span class="brand-badge">Project 3M</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主導覽列">
+        <button type="button" class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">首頁計畫</button>
+        <button type="button" class="nav-btn" onclick="openModal('page1')">核心配置與投資紀律</button>
+        <button type="button" class="nav-btn" onclick="openModal('page2')">關於我與計畫緣起</button>
+        <a href="#notes-section" class="nav-btn">財經筆記</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section id="top" class="hero-banner">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">// 2026.09 START · INITIAL: NT$ 650,000 · TARGET: NT$ 3,000,000</span>
+      <h1>Project 3M：19 歲起的資產複利與百萬里程碑計畫</h1>
+      <p class="hero-sub">從大一起點出發，結合穩定儲蓄現金流與長期複利配置，在 21 歲跨越人生第一桶金 100 萬門檻。</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Interactive Compound Interest Simulator -->
+    <section id="asset-sim-widget" aria-label="大學資產複利成長模擬">
+      <div class="sim-header">
+        <h3>大學資產複利成長模擬（10% vs 12%）</h3>
+        <p>拖動下方滑桿，即時試算不同本金、月存金額與年化報酬率下的資產軌跡</p>
+      </div>
+      <div class="sim-cards">
+        <div class="sim-card">
+          <span class="card-label">累積自備本金</span>
+          <strong class="card-val" id="val-principal">NT$ 974,000</strong>
+        </div>
+        <div class="sim-card">
+          <span class="card-label" id="lbl-base">穩健情境預估 (10%)</span>
+          <strong class="card-val base-color" id="val-base">NT$ 1,252,355</strong>
+        </div>
+        <div class="sim-card highlight">
+          <span class="card-label" id="lbl-growth">成長情境預估 (12%)</span>
+          <strong class="card-val growth-color" id="val-growth">NT$ 1,317,692</strong>
+        </div>
+      </div>
+      <div class="sim-canvas-wrap">
+        <canvas id="sim-chart"></canvas>
+      </div>
+      <div class="sim-controls">
+        <div class="control-item">
+          <div class="control-top"><span>初始資產本金</span><strong id="txt-initial">NT$ 650,000</strong></div>
+          <input type="range" id="in-initial" min="100000" max="2000000" step="50000" value="650000">
+        </div>
+        <div class="control-item">
+          <div class="control-top"><span>每月平均投入</span><strong id="txt-monthly">NT$ 9,000</strong></div>
+          <input type="range" id="in-monthly" min="0" max="30000" step="1000" value="9000">
+        </div>
+        <div class="control-item">
+          <div class="control-top"><span>穩健情境年化 (%)</span><strong id="txt-base">10%</strong></div>
+          <input type="range" id="in-base" min="0" max="20" step="0.5" value="10">
+        </div>
+        <div class="control-item">
+          <div class="control-top"><span>成長情境年化 (%)</span><strong id="txt-growth">12%</strong></div>
+          <input type="range" id="in-growth" min="0" max="25" step="0.5" value="12">
+        </div>
+        <div class="control-item">
+          <div class="control-top"><span>檢驗年數（學年）</span><strong id="txt-years">3 年</strong></div>
+          <input type="range" id="in-years" min="1" max="10" step="1" value="3">
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Goal Statement -->
+    <h2 class="section-lead">以 65 萬元為起點，維持生活費結餘＋紅包年存 10～12 萬元（月均 8,000～10,000 元）的紀律，21 歲突破第一桶金 100 萬，穩步邁向 300 萬資產目標</h2>
+
+    <!-- University 3-Year Milestone Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>階段 / 時間點</th>
+            <th>年齡</th>
+            <th>累積自備本金（含初始 65 萬）</th>
+            <th>預估總資產（年化 10%）</th>
+            <th>預估總資產（年化 12%）</th>
+            <th>核心任務與心態指標</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>大一結束（2027年6月）</strong></td>
+            <td>20 歲</td>
+            <td>約 74～76 萬</td>
+            <td>約 81～83 萬元</td>
+            <td>約 83～85 萬元</td>
+            <td>適應大學生活，建立定期定額扣款與記帳紀律</td>
+          </tr>
+          <tr>
+            <td><strong>大二結束（2028年6月）</strong></td>
+            <td>21 歲</td>
+            <td>約 84～88 萬</td>
+            <td>約 101～104 萬元</td>
+            <td>約 105～109 萬元</td>
+            <td><strong>【重大里程碑】</strong>正式突破人生第一桶金 100 萬</td>
+          </tr>
+          <tr>
+            <td><strong>大三結束（2029年6月）</strong></td>
+            <td>22 歲</td>
+            <td>約 94～100 萬</td>
+            <td>約 123～129 萬元</td>
+            <td>約 131～138 萬元</td>
+            <td>複利引擎成型，單年投資獲利（約 13 萬）超越全年自存本金</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Stage Details & Checkpoints -->
+    <h3 class="section-title">各階段細節與檢查指標</h3>
+    <div class="checkpoints-box">
+      <div class="checkpoint-card">
+        <strong>大一檢查點（資產目標：80～85 萬元｜達成 300 萬進度 27%）：</strong> 資產成長仍以「自己存進去的錢」為主力。重點確認每月生活費與結餘順利轉進 0050 或台積電，把定期投資系統跑順。
+      </div>
+      <div class="checkpoint-card">
+        <strong>大二檢查點（資產目標：100～108 萬元｜達成 300 萬進度 35%）：</strong> 滿 21 歲前後迎來人生第一個 100 萬元，65 萬原始部位加上兩年累積加碼站上百萬關卡。
+      </div>
+      <div class="checkpoint-card">
+        <strong>大三檢查點（資產目標：130～135 萬元｜達成 300 萬進度 45%）：</strong> 市場單年滾出的獲利（以 12% 算約 13～15 萬元）正式超越全年自存本金，增長主力交棒給複利，大四至研究所期間將加速邁向 300 萬。
+      </div>
+    </div>
+
+    <!-- Articles / Reading Notes Section -->
+    <section id="notes-section">
+      <h3 class="section-title">財經筆記與學習覆盤</h3>
+      <div class="articles-grid">
+        <article class="article-card">
+          <div>
+            <div class="article-meta">POST #01 · 分類：財經筆記</div>
+            <h3>【投資筆記 #01】學問的複利：累積知識才是創造財富的關鍵</h3>
+            <p>面對市場波動時，真正決定長期成果的不是短期帳面起伏，而是每天比昨天多累積一點正確觀念，讓知識與資金產生雙重複利。</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="openModal('post1')">閱讀筆記詳情 →</button>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <div class="article-meta">POST #02 · 分類：財經筆記</div>
+            <h3>【投資筆記 #02】投資者的頓悟值多少錢？從「鄭人買履」突破投資盲點</h3>
+            <p>理論與指標是協助決策的工具，投資是科學與藝術的結合；當客觀環境變化時，必須保持開放態度並預留防守空間。</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="openModal('post2')">閱讀筆記詳情 →</button>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Project 3M｜Rojane</h4>
+          <p style="margin:0;">19 歲（2026 年 9 月）啟動的個人資產複利與百萬里程碑計畫，紀錄大學期間的儲蓄紀律、核心配置與投資學習心得。</p>
+        </div>
+        <div>
+          <h4>網站導覽</h4>
+          <ul class="footer-links">
+            <li><a href="#top">首頁計畫總覽</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('page1')">核心配置與投資紀律</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('page2')">關於我與計畫緣起</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>文章分類</h4>
+          <ul class="footer-links">
+            <li><a href="#notes-section">財經筆記 (2)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Rojane · Project 3M Personal Portfolio</span>
+        <span>Theme Style: VS Code Dark+</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" title="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- Reader Modal for Pages & Posts -->
+  <div class="modal-backdrop" id="reader-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" aria-label="關閉視窗" onclick="closeModal()">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Compound Interest Interactive Chart
+    (function() {
+      const els = {
+        initial: document.getElementById('in-initial'),
+        monthly: document.getElementById('in-monthly'),
+        base: document.getElementById('in-base'),
+        growth: document.getElementById('in-growth'),
+        years: document.getElementById('in-years'),
+        canvas: document.getElementById('sim-chart')
+      };
+      const fmt = n => 'NT$ ' + Math.round(n).toLocaleString('en-US');
+      function calc(P, pmt, rate, yr) {
+        const r = rate / 100 / 12, m = yr * 12;
+        return r > 0 ? P * Math.pow(1 + r, m) + pmt * ((Math.pow(1 + r, m) - 1) / r) : P + pmt * m;
+      }
+      function render() {
+        const P = +els.initial.value, pmt = +els.monthly.value, r1 = +els.base.value, r2 = +els.growth.value, yrs = +els.years.value;
+        document.getElementById('txt-initial').textContent = fmt(P);
+        document.getElementById('txt-monthly').textContent = fmt(pmt);
+        document.getElementById('txt-base').textContent = r1 + '%';
+        document.getElementById('txt-growth').textContent = r2 + '%';
+        document.getElementById('txt-years').textContent = yrs + ' 年';
+        document.getElementById('lbl-base').textContent = '穩健情境預估 (' + r1 + '%)';
+        document.getElementById('lbl-growth').textContent = '成長情境預估 (' + r2 + '%)';
+        document.getElementById('val-principal').textContent = fmt(P + pmt * 12 * yrs);
+        document.getElementById('val-base').textContent = fmt(calc(P, pmt, r1, yrs));
+        document.getElementById('val-growth').textContent = fmt(calc(P, pmt, r2, yrs));
+        drawChart(P, pmt, r1, r2, yrs);
+      }
+      function drawChart(P, pmt, r1, r2, yrs) {
+        const c = els.canvas, dpr = window.devicePixelRatio || 1, rect = c.getBoundingClientRect();
+        c.width = rect.width * dpr; c.height = rect.height * dpr;
+        const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+        const W = rect.width, H = rect.height, pad = { t: 30, r: 22, b: 30, l: 60 };
+        const pts1 = [], pts2 = [];
+        for (let t = 0; t <= yrs; t++) { pts1.push(calc(P, pmt, r1, t)); pts2.push(calc(P, pmt, r2, t)); }
+        const maxVal = Math.max(...pts1, ...pts2, 1000000) * 1.08;
+        const minVal = Math.min(P * 0.9, 500000);
+        const xPos = i => pad.l + (i / yrs) * (W - pad.l - pad.r);
+        const yPos = v => H - pad.b - ((v - minVal) / (maxVal - minVal)) * (H - pad.t - pad.b);
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = '#333333'; ctx.fillStyle = '#9ca3af'; ctx.font = '11.5px Consolas, sans-serif'; ctx.textAlign = 'right';
+        for (let g = 0; g <= 4; g++) {
+          const val = minVal + (g / 4) * (maxVal - minVal), y = yPos(val);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+          ctx.fillText(Math.round(val / 10000) + '萬', pad.l - 8, y + 4);
+        }
+        ctx.textAlign = 'center';
+        for (let t = 0; t <= yrs; t++) {
+          ctx.fillText(t === 0 ? '起點' : '第' + t + '年', xPos(t), H - 10);
+        }
+        function plotLine(pts, color, fill) {
+          ctx.beginPath();
+          pts.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+          ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke();
+          if (fill) {
+            ctx.lineTo(xPos(yrs), H - pad.b); ctx.lineTo(xPos(0), H - pad.b); ctx.closePath();
+            ctx.fillStyle = 'rgba(79, 193, 255, 0.14)'; ctx.fill();
+          }
+          pts.forEach((v, i) => {
+            ctx.beginPath(); ctx.arc(xPos(i), yPos(v), 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = color; ctx.fill();
+          });
+        }
+        plotLine(pts1, '#4ec9b0', false);
+        plotLine(pts2, '#4fc1ff', true);
+        ctx.fillStyle = '#4fc1ff'; ctx.fillRect(pad.l, 6, 14, 4);
+        ctx.fillStyle = '#d4d4d4'; ctx.textAlign = 'left'; ctx.fillText('成長情境 (' + r2 + '%)', pad.l + 20, 12);
+        ctx.fillStyle = '#4ec9b0'; ctx.fillRect(pad.l + 145, 6, 14, 4);
+        ctx.fillStyle = '#d4d4d4'; ctx.fillText('穩健情境 (' + r1 + '%)', pad.l + 165, 12);
+      }
+      Object.values(els).forEach(el => { if (el && el.tagName === 'INPUT') el.addEventListener('input', render); });
+      window.addEventListener('resize', render);
+      render();
+    })();
+
+    // 2. Modal Content for Pages & Articles
+    const modalData = {
+      page1: {
+        title: 'Page 1｜核心配置與投資紀律',
+        html: `
+          <p>為了讓 65 萬元起始本金與每年 10～12 萬元的新增資金穩健發揮複利效應，本計畫嚴格遵守以下三項配置紀律：</p>
+          <ul>
+            <li><strong>核心標的集中：</strong> 每月生活費結餘優先投入具代表性的大盤市值型 ETF（0050）與產業龍頭（台積電），避免頻繁進出耗損報酬。</li>
+            <li><strong>本業與儲蓄並重：</strong> 學生時期專注於學業與技術能力累積，維持每月 8,000～10,000 元的穩定現金流投入。</li>
+            <li><strong>系統化定期檢視：</strong> 以每學年結束（6 月）為基準檢驗資產進度，不因短期市場波動隨意中斷扣款。</li>
+          </ul>
+        `
+      },
+      page2: {
+        title: 'Page 2｜關於我與計畫緣起',
+        html: `
+          <p>我是 19 歲的大一新生（Rojane），於 2026 年 9 月正式啟動「Project 3M」資產累積計畫。</p>
+          <p>建立這個網站的目的，是希望透過公開透明的階段檢查點、互動式複利模擬工具與日常投資閱讀筆記，記錄自己從 65 萬元出發、21 歲突破人生第一桶金 100 萬，並一步步邁向 300 萬元目標的完整過程。</p>
+        `
+      },
+      post1: {
+        title: '【投資筆記 #01】學問的複利：累積知識才是創造財富的關鍵',
+        html: `
+          <p>在執行「Project 3M」資產累積的過程中，除了資金需要時間複利，個人的知識與判斷力同樣具備複利效應。這篇文章整理自《又上財經學院》，提醒自己在專注報酬率之餘，更要持續打磨思考與學習系統：</p>
+          <ul>
+            <li><strong>學問與時間的雙重複利（滴水穿石）：</strong> 面對市場波動時，真正決定長期成果的不是短期帳面起伏，而是每天比昨天多累積一點正確觀念。只要持續閱讀、提問與驗證，微小進步經過幾年累積就會拉開巨大差距。</li>
+            <li><strong>微觀觀察與宏觀分析並重：</strong> 投資不能只追逐每日消息。微觀上要看懂個別企業（如台積電或核心權值股）的競爭優勢與營運體質；宏觀上則要理解整體經濟環境、產業趨勢與資金流向，兩者交叉驗證才能做出穩健決策。</li>
+            <li><strong>善用工具與前人經驗加速成長：</strong> 透過閱讀經典書籍、紀錄投資覆盤筆記，甚至利用 AI 工具反覆追問釐清盲點，站在前人整理好的知識基礎上前進，能大幅減少在市場裡走彎路與犯錯的成本。</li>
+            <li><strong>健康與紀律是財富的底層前提：</strong> 真正的財富自由不只是帳戶數字，還包含健康的身體與能長期執行的投資紀律。在理解風險的前提下配置資產，才能讓時間真正站在自己這一邊。</li>
+          </ul>
+          <p><a class="btn-primary" href="https://utrustcorp.com/finance-387/" target="_blank" rel="noopener noreferrer">前往又上財經學院閱讀原文 ↗</a></p>
+        `
+      },
+      post2: {
+        title: '【投資筆記 #02】投資者的頓悟值多少錢？從「鄭人買履」突破投資盲點',
+        html: `
+          <p>長期投資最怕的不是不知道方法，而是把過去的數據或單一公式當成一成不變的教條。這篇《又上財經學院》的筆記以《韓非子》「鄭人買履」的故事為鏡，整理出執行長期配置時必須牢記的四個核心觀念：</p>
+          <ul>
+            <li><strong>不被既定框架綁死，尊重客觀事實：</strong> 故事中的人寧願回家拿事先量好的尺寸，也不願直接試穿眼前的鞋子。在投資市場中，理論與指標是協助決策的工具，當產業結構或客觀環境已經改變時，必須保持開放態度重新評估，而不是死守舊假設。</li>
+            <li><strong>投資是「科學」與「藝術」的結合：</strong> 財報數據、估值模型屬於「科學」，能幫我們建立客觀標準；但市場背後還有人的心理預期與政策變數，這屬於「藝術」。唯有同時看懂數字與環境變化，才不會陷入純粹的數字遊戲。</li>
+            <li><strong>回到投資初心，重視防守與資產配置：</strong> 股票部位高雖然在多頭時成長快，但若完全不留防守空間，遇到市場大幅修正時容易被迫在低點賣出。事先規劃好核心部位與防守資金的比例，才能在股災來臨時從容應對。</li>
+            <li><strong>觀念的頓悟能避開重大虧損：</strong> 一個正確的資產配置觀念或風險意識，往往能幫投資人避開一次傷筋動骨的錯誤，其長期價值遠超短期帳面獲利。持續覆盤並修正自己的思考盲點，才是建立一輩子投資能力的關鍵。</li>
+          </ul>
+          <p><a class="btn-primary" href="https://utrustcorp.com/finance-386/" target="_blank" rel="noopener noreferrer">前往又上財經學院閱讀原文 ↗</a></p>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const item = modalData[key];
+      if (!item) return;
+      document.getElementById('modal-body').innerHTML = `<h2 id="modal-title">${item.title}</h2>${item.html}`;
+      document.getElementById('reader-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('reader-modal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // 3. Back to top visibility
+    window.addEventListener('scroll', function() {
+      const btn = document.getElementById('back-to-top');
+      btn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+    });
+  </script>
+</body>
+</html>
