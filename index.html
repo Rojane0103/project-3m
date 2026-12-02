@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project 3M：19 歲起的資產複利與百萬里程碑計畫 – Rojane</title>
+  <title>Project 3M：資產複利與百萬里程碑模擬計畫 – Rojane</title>
   <!-- Embedded Capybara Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23252526'/%3E%3Cellipse cx='32' cy='36' rx='20' ry='15' fill='%23c68b59'/%3E%3Cellipse cx='20' cy='23' rx='4' ry='5' fill='%23a36d3f'/%3E%3Cellipse cx='44' cy='23' rx='4' ry='5' fill='%23a36d3f'/%3E%3Cellipse cx='32' cy='40' rx='11' ry='8' fill='%23d9a06c'/%3E%3Ccircle cx='24' cy='32' r='2.2' fill='%231e1e1e'/%3E%3Ccircle cx='40' cy='32' r='2.2' fill='%231e1e1e'/%3E%3Ccircle cx='28' cy='38' r='1.6' fill='%234a321f'/%3E%3Ccircle cx='36' cy='38' r='1.6' fill='%234a321f'/%3E%3Cpath d='M32 39.5v3.5M29 43.5q3 2 6 0' stroke='%234a321f' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
@@ -324,10 +324,16 @@
       font-size: clamp(20px, 2.6vw, 25px);
       font-weight: 700;
       color: var(--var-blue);
-      margin: 40px 0 24px;
+      margin: 40px 0 8px;
       line-height: 1.5;
       padding-left: 14px;
       border-left: 4px solid var(--accent-blue);
+    }
+
+    .demo-note {
+      margin: 0 0 22px 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
 
     .section-title {
@@ -509,6 +515,7 @@
       padding: 28px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       position: relative;
+      line-height: 1.8;
     }
 
     .modal-close {
@@ -540,13 +547,19 @@
       color: var(--var-blue);
     }
 
+    .modal-panel h3 {
+      margin: 20px 0 10px;
+      font-size: 17px;
+      color: var(--type-teal);
+    }
+
     .modal-panel ul {
       padding-left: 20px;
       margin: 12px 0 20px;
     }
 
     .modal-panel li {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .modal-panel li strong {
@@ -655,7 +668,7 @@
 
       <nav class="main-nav" aria-label="主導覽列">
         <button type="button" class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">首頁計畫</button>
-        <button type="button" class="nav-btn" onclick="openModal('page1')">核心配置與投資紀律</button>
+        <button type="button" class="nav-btn" onclick="openModal('page1')">投資心法與配置原則</button>
         <button type="button" class="nav-btn" onclick="openModal('page2')">關於我與計畫緣起</button>
         <a href="#notes-section" class="nav-btn">財經筆記</a>
       </nav>
@@ -666,9 +679,9 @@
   <section id="top" class="hero-banner">
     <div class="hero-grid-overlay"></div>
     <div class="hero-content">
-      <span class="hero-tag">// 2026.09 START · INITIAL: NT$ 650,000 · TARGET: NT$ 3,000,000</span>
-      <h1>Project 3M：19 歲起的資產複利與百萬里程碑計畫</h1>
-      <p class="hero-sub">從大一起點出發，結合穩定儲蓄現金流與長期複利配置，在 21 歲跨越人生第一桶金 100 萬門檻。</p>
+      <span class="hero-tag">// SIMULATION MODEL · INITIAL: NT$ 650,000 · TARGET: NT$ 3,000,000</span>
+      <h1>Project 3M：資產複利與百萬里程碑模擬計畫</h1>
+      <p class="hero-sub">以大學三年階段為模擬情境，探討結合穩定儲蓄現金流與長期複利配置，如何逐步跨越人生第一桶金 100 萬門檻。</p>
     </div>
   </section>
 
@@ -679,11 +692,11 @@
     <section id="asset-sim-widget" aria-label="大學資產複利成長模擬">
       <div class="sim-header">
         <h3>大學資產複利成長模擬（10% vs 12%）</h3>
-        <p>拖動下方滑桿，即時試算不同本金、月存金額與年化報酬率下的資產軌跡</p>
+        <p>拖動下方滑桿，即時試算不同模擬本金、月存金額與年化報酬率下的資產軌跡（預設為試算範例參數）</p>
       </div>
       <div class="sim-cards">
         <div class="sim-card">
-          <span class="card-label">累積自備本金</span>
+          <span class="card-label">模擬累積本金</span>
           <strong class="card-val" id="val-principal">NT$ 974,000</strong>
         </div>
         <div class="sim-card">
@@ -700,11 +713,11 @@
       </div>
       <div class="sim-controls">
         <div class="control-item">
-          <div class="control-top"><span>初始資產本金</span><strong id="txt-initial">NT$ 650,000</strong></div>
+          <div class="control-top"><span>模擬起始本金</span><strong id="txt-initial">NT$ 650,000</strong></div>
           <input type="range" id="in-initial" min="100000" max="2000000" step="50000" value="650000">
         </div>
         <div class="control-item">
-          <div class="control-top"><span>每月平均投入</span><strong id="txt-monthly">NT$ 9,000</strong></div>
+          <div class="control-top"><span>模擬每月投入</span><strong id="txt-monthly">NT$ 9,000</strong></div>
           <input type="range" id="in-monthly" min="0" max="30000" step="1000" value="9000">
         </div>
         <div class="control-item">
@@ -723,7 +736,8 @@
     </section>
 
     <!-- Core Goal Statement -->
-    <h2 class="section-lead">以 65 萬元為起點，維持生活費結餘＋紅包年存 10～12 萬元（月均 8,000～10,000 元）的紀律，21 歲突破第一桶金 100 萬，穩步邁向 300 萬資產目標</h2>
+    <h2 class="section-lead">【試算情境設定】若以 65 萬元為模擬起點，維持年存 10～12 萬元（月均 8,000～10,000 元）的儲蓄紀律，預估於 21 歲突破百萬關卡，穩步邁向 300 萬模擬目標</h2>
+    <p class="demo-note">* 註：以下表格與階段數值為固定參數之數學複利試算範例，僅供觀察時間複利與報酬率變化之參考。</p>
 
     <!-- University 3-Year Milestone Table -->
     <div class="table-wrap">
@@ -731,11 +745,11 @@
         <thead>
           <tr>
             <th>階段 / 時間點</th>
-            <th>年齡</th>
-            <th>累積自備本金（含初始 65 萬）</th>
+            <th>模擬年齡</th>
+            <th>模擬累積本金（含試算起點）</th>
             <th>預估總資產（年化 10%）</th>
             <th>預估總資產（年化 12%）</th>
-            <th>核心任務與心態指標</th>
+            <th>階段模擬觀察指標</th>
           </tr>
         </thead>
         <tbody>
@@ -753,7 +767,7 @@
             <td>約 84～88 萬</td>
             <td>約 101～104 萬元</td>
             <td>約 105～109 萬元</td>
-            <td><strong>【重大里程碑】</strong>正式突破人生第一桶金 100 萬</td>
+            <td><strong>【重大里程碑】</strong>模擬資產正式突破百萬門檻</td>
           </tr>
           <tr>
             <td><strong>大三結束（2029年6月）</strong></td>
@@ -761,7 +775,7 @@
             <td>約 94～100 萬</td>
             <td>約 123～129 萬元</td>
             <td>約 131～138 萬元</td>
-            <td>複利引擎成型，單年投資獲利（約 13 萬）超越全年自存本金</td>
+            <td>複利引擎成型，單年模擬獲利（約 13 萬）超越全年新增本金</td>
           </tr>
         </tbody>
       </table>
@@ -771,13 +785,13 @@
     <h3 class="section-title">各階段細節與檢查指標</h3>
     <div class="checkpoints-box">
       <div class="checkpoint-card">
-        <strong>大一檢查點（資產目標：80～85 萬元｜達成 300 萬進度 27%）：</strong> 資產成長仍以「自己存進去的錢」為主力。重點確認每月生活費與結餘順利轉進 0050 或台積電，把定期投資系統跑順。
+        <strong>大一階段觀察（模擬目標：80～85 萬元｜達成 300 萬進度 27%）：</strong> 初期資產成長仍以「規律儲蓄投入」為主力。重點確認每月預算結餘能順利轉入指數型 ETF 或大型權值股，將定期投資系統跑順。
       </div>
       <div class="checkpoint-card">
-        <strong>大二檢查點（資產目標：100～108 萬元｜達成 300 萬進度 35%）：</strong> 滿 21 歲前後迎來人生第一個 100 萬元，65 萬原始部位加上兩年累積加碼站上百萬關卡。
+        <strong>大二階段觀察（模擬目標：100～108 萬元｜達成 300 萬進度 35%）：</strong> 滿 21 歲前後迎來第一個百萬里程碑，起始試算部位加上兩年累積加碼站上百萬關卡。
       </div>
       <div class="checkpoint-card">
-        <strong>大三檢查點（資產目標：130～135 萬元｜達成 300 萬進度 45%）：</strong> 市場單年滾出的獲利（以 12% 算約 13～15 萬元）正式超越全年自存本金，增長主力交棒給複利，大四至研究所期間將加速邁向 300 萬。
+        <strong>大三階段觀察（模擬目標：130～135 萬元｜達成 300 萬進度 45%）：</strong> 市場單年滾出的模擬獲利（以 12% 算約 13～15 萬元）正式超越全年新增本金，增長主力交棒給複利，大四至研究所期間將加速邁向 300 萬。
       </div>
     </div>
 
@@ -813,13 +827,13 @@
       <div class="footer-grid">
         <div>
           <h4>Project 3M｜Rojane</h4>
-          <p style="margin:0;">19 歲（2026 年 9 月）啟動的個人資產複利與百萬里程碑計畫，紀錄大學期間的儲蓄紀律、核心配置與投資學習心得。</p>
+          <p style="margin:0;">理財思維與資產複利模擬知識庫，結合網頁前端互動技術與長期投資閱讀筆記，紀錄大學期間的儲蓄紀律與學習心得。</p>
         </div>
         <div>
           <h4>網站導覽</h4>
           <ul class="footer-links">
             <li><a href="#top">首頁計畫總覽</a></li>
-            <li><a href="javascript:void(0)" onclick="openModal('page1')">核心配置與投資紀律</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('page1')">投資心法與配置原則</a></li>
             <li><a href="javascript:void(0)" onclick="openModal('page2')">關於我與計畫緣起</a></li>
           </ul>
         </div>
@@ -927,30 +941,35 @@
     // 2. Modal Content for Pages & Articles
     const modalData = {
       page1: {
-        title: 'Page 1｜核心配置與投資紀律',
+        title: '投資心法與配置原則',
         html: `
-          <p>為了讓 65 萬元起始本金與每年 10～12 萬元的新增資金穩健發揮複利效應，本計畫嚴格遵守以下三項配置紀律：</p>
+          <p>在學習長期投資的過程中，相較於預測短期市場漲跌，建立一套能長期執行的原則更為重要。以下整理三個核心理財觀念作為日常學習與自我提醒：</p>
           <ul>
-            <li><strong>核心標的集中：</strong> 每月生活費結餘優先投入具代表性的大盤市值型 ETF（0050）與產業龍頭（台積電），避免頻繁進出耗損報酬。</li>
-            <li><strong>本業與儲蓄並重：</strong> 學生時期專注於學業與技術能力累積，維持每月 8,000～10,000 元的穩定現金流投入。</li>
-            <li><strong>系統化定期檢視：</strong> 以每學年結束（6 月）為基準檢驗資產進度，不因短期市場波動隨意中斷扣款。</li>
+            <li><strong>長期持有與分散風險：</strong> 優先認識具備市場代表性的指數型投資工具，透過長期參與整體經濟成長，降低頻繁進出帶來的交易成本與情緒干擾。</li>
+            <li><strong>本業能力與穩定現金流為本：</strong> 學生階段最重要的資產是專業技能與學習能力；透過日常記帳與預算控管，培養量入為出與定期儲蓄的好習慣。</li>
+            <li><strong>重視防守與週期檢視：</strong> 任何投資都必須先評估風險承受度並預留緊急預備金，以固定週期檢視學習進度與配置比例，讓時間成為最好的朋友。</li>
           </ul>
         `
       },
       page2: {
-        title: 'Page 2｜關於我與計畫緣起',
+        title: '關於我與計畫緣起',
         html: `
-          <p>我是 19 歲的大一新生（Rojane），於 2026 年 9 月正式啟動「Project 3M」資產累積計畫。</p>
-          <p>建立這個網站的目的，是希望透過公開透明的階段檢查點、互動式複利模擬工具與日常投資閱讀筆記，記錄自己從 65 萬元出發、21 歲突破人生第一桶金 100 萬，並一步步邁向 300 萬元目標的完整過程。</p>
+          <h3>咕咕嘎嘎！我是 Rojane，目前是資訊管理的大一新生</h3>
+          <p>建立這個網站的初衷，是希望把課堂所學的網頁建置技術，結合平時對長期投資與複利思維的閱讀興趣，打造一個純粹記錄學習軌跡的數位知識庫：</p>
+          <ul>
+            <li><strong>用邏輯與紀律看待理財：</strong> 結合資訊科系的系統化思維，學習如何透過時間複利與風險控管建立健康的財務觀念，而不追求短期投機。</li>
+            <li><strong>整理閱讀與覆盤筆記：</strong> 將財經書籍與專欄文章的重點轉化為自己的語言，透過寫作加深對市場運作與商業邏輯的理解。</li>
+            <li><strong>打造互動式學習工具：</strong> 運用網頁技術設計複利試算模擬器，讓抽象的數學公式變成直觀、可自由調整參數的視覺化圖表。</li>
+          </ul>
         `
       },
       post1: {
         title: '【投資筆記 #01】學問的複利：累積知識才是創造財富的關鍵',
         html: `
-          <p>在執行「Project 3M」資產累積的過程中，除了資金需要時間複利，個人的知識與判斷力同樣具備複利效應。這篇文章整理自《又上財經學院》，提醒自己在專注報酬率之餘，更要持續打磨思考與學習系統：</p>
+          <p>在執行長期累積的過程中，除了資金需要時間複利，個人的知識與判斷力同樣具備複利效應。這篇文章整理自《又上財經學院》，提醒自己在專注報酬率之餘，更要持續打磨思考與學習系統：</p>
           <ul>
             <li><strong>學問與時間的雙重複利（滴水穿石）：</strong> 面對市場波動時，真正決定長期成果的不是短期帳面起伏，而是每天比昨天多累積一點正確觀念。只要持續閱讀、提問與驗證，微小進步經過幾年累積就會拉開巨大差距。</li>
-            <li><strong>微觀觀察與宏觀分析並重：</strong> 投資不能只追逐每日消息。微觀上要看懂個別企業（如台積電或核心權值股）的競爭優勢與營運體質；宏觀上則要理解整體經濟環境、產業趨勢與資金流向，兩者交叉驗證才能做出穩健決策。</li>
+            <li><strong>微觀觀察與宏觀分析並重：</strong> 投資不能只追逐每日消息。微觀上要看懂個別龍頭企業或核心權值股的競爭優勢與營運體質；宏觀上則要理解整體經濟環境、產業趨勢與資金流向，兩者交叉驗證才能做出穩健決策。</li>
             <li><strong>善用工具與前人經驗加速成長：</strong> 透過閱讀經典書籍、紀錄投資覆盤筆記，甚至利用 AI 工具反覆追問釐清盲點，站在前人整理好的知識基礎上前進，能大幅減少在市場裡走彎路與犯錯的成本。</li>
             <li><strong>健康與紀律是財富的底層前提：</strong> 真正的財富自由不只是帳戶數字，還包含健康的身體與能長期執行的投資紀律。在理解風險的前提下配置資產，才能讓時間真正站在自己這一邊。</li>
           </ul>
